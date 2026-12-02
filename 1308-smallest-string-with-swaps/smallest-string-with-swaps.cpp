@@ -32,28 +32,23 @@ public:
 
         parent.resize(n);
         rank.assign(n, 0);
-        for (int i = 0; i < n; i++)
-            parent[i] = i;
+        for (int i = 0; i < n; i++) parent[i] = i;
 
         // Union for all pairs
-        for (auto& p : pairs)
-            Union(p[0], p[1]);
+        for (auto& p : pairs) Union(p[0], p[1]);
 
         // root -> indices in a group
         unordered_map<int, vector<int>> mp;
-        for (int i = 0; i < n; i++)
-            mp[find(i)].push_back(i);
+        for (int i = 0; i < n; i++) mp[find(i)].push_back(i);
 
         //sort characters of each group
         for (auto& [root, indices] : mp) {
             string chars;
-            for (int idx : indices)
-                chars += s[idx];
+            for (int idx : indices) chars += s[idx];
 
             sort(chars.begin(), chars.end());
 
-            for (int k = 0; k < indices.size(); k++)
-                s[indices[k]] = chars[k];
+            for (int k = 0; k < indices.size(); k++) s[indices[k]] = chars[k];
         }
 
         return s;
